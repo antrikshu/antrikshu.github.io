@@ -1,17 +1,16 @@
 export function Background() {
   return (
-    <div className="pointer-events-none fixed inset-0 z-0" aria-hidden>
+    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
       <div
-        className="absolute inset-0 grayscale"
-        style={{
-          backgroundImage: "url('/bg-portrait.png')",
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "cover",
-          backgroundPosition: "28% 8%",
-          opacity: 0.1,
-        }}
-      />
-      <div className="absolute inset-0 bg-paper/55 dark:bg-ink/70" />
+        className="absolute top-[-6%] right-[-4%] h-[112%] w-[min(62vw,780px)] grayscale"
+        style={{ opacity: 0.1 }}
+      >
+        <img
+          src="/bg-portrait.png"
+          alt=""
+          className="h-full w-full object-cover object-[32%_6%]"
+        />
+      </div>
     </div>
   );
 }

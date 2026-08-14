@@ -3,16 +3,21 @@ import { isFinePointer, prefersReducedMotion } from "@/lib/motion";
 
 type CursorKind = "default" | "link" | "button" | "email";
 
+const labels: Record<CursorKind, string> = {
+  default: "",
+  link: "VIEW",
+  button: "GO",
+  email: "MAIL",
+};
+
 export function CustomCursor() {
-  const barRef = useRef<HTMLDivElement>(null);
-  const ghostRef = useRef<HTMLDivElement>(null);
+  const coreRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
   const pos = useRef({ x: 0, y: 0 });
-  const ghost = useRef({ x: 0, y: 0 });
-  const moving = useRef(false);
-  const idleTimer = useRef(0);
+  const ring = useRef({ x: 0, y: 0 });
   const [kind, setKind] = useState<CursorKind>("default");
   const [enabled, setEnabled] = useState(false);
-  const [idle, setIdle] = useState(true);
+  const [pressed, setPressed] = useState(false);
 
   useEffect(() => {
     if (!isFinePointer() || prefersReducedMotion()) return;
@@ -21,34 +26,29 @@ export function CustomCursor() {
 
     const onMove = (event: PointerEvent) => {
       pos.current = { x: event.clientX, y: event.clientY };
-      moving.current = true;
-      setIdle(false);
-      window.clearTimeout(idleTimer.current);
-      idleTimer.current = window.setTimeout(() => {
-        moving.current = false;
-        setIdle(true);
-      }, 180);
     };
-
     const onOver = (event: PointerEvent) => {
       const target = event.target as HTMLElement | null;
       const tagged = target?.closest("[data-cursor]") as HTMLElement | null;
-      const next = (tagged?.dataset.cursor as CursorKind | undefined) ?? "default";
-      setKind(next);
+      setKind((tagged?.dataset.cursor as CursorKind | undefined) ?? "default");
     };
+    const onDown = () => setPressed(true);
+    const onUp = () => setPressed(false);
 
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerover", onOver);
+    window.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointerup", onUp);
 
     let frame = 0;
     const tick = () => {
-      ghost.current.x += (pos.current.x - ghost.current.x) * 0.22;
-      ghost.current.y += (pos.current.y - ghost.current.y) * 0.22;
-      if (barRef.current) {
-        barRef.current.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0)`;
+      ring.current.x += (pos.current.x - ring.current.x) * 0.14;
+      ring.current.y += (pos.current.y - ring.current.y) * 0.14;
+      if (coreRef.current) {
+        coreRef.current.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0)`;
       }
-      if (ghostRef.current) {
-        ghostRef.current.style.transform = `translate3d(${ghost.current.x}px, ${ghost.current.y}px, 0)`;
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${ring.current.x}px, ${ring.current.y}px, 0)`;
       }
       frame = requestAnimationFrame(tick);
     };
@@ -56,9 +56,10 @@ export function CustomCursor() {
 
     return () => {
       cancelAnimationFrame(frame);
-      window.clearTimeout(idleTimer.current);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerover", onOver);
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerup", onUp);
       document.body.classList.remove("has-custom-cursor");
     };
   }, []);
@@ -70,25 +71,31 @@ export function CustomCursor() {
   return (
     <>
       <div
-        ref={ghostRef}
-        className="pointer-events-none fixed top-0 left-0 z-[89] -translate-x-1/2 -translate-y-1/2 mix-blend-difference"
-        style={{
-          width: hover ? 28 : 10,
-          height: hover ? 28 : 22,
-          border: "1px solid #fff",
-          opacity: 0.45,
-          transition: "width 80ms ease, height 80ms ease",
-        }}
-      />
+        ref={ringRef}
+        className="pointer-events-none fixed top-0 left-0 z-[89] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center mix-blend-difference"
+      >
+        <span
+          className="flex items-center justify-center border border-white font-display text-[0.5rem] tracking-[0.24em] text-white"
+          style={{
+            width: hover ? 72 : pressed ? 18 : 36,
+            height: hover ? 72 : pressed ? 18 : 36,
+            borderRadius: hover ? 0 : 999,
+            transform: hover ? "rotate(45deg)" : "rotate(0deg)",
+            transition: "width 220ms cubic-bezier(0.22,1,0.36,1), height 220ms cubic-bezier(0.22,1,0.36,1), border-radius 220ms ease, transform 220ms ease",
+          }}
+        >
+          <span style={{ transform: hover ? "rotate(-45deg)" : "none" }}>{labels[kind]}</span>
+        </span>
+      </div>
       <div
-        ref={barRef}
+        ref={coreRef}
         className="pointer-events-none fixed top-0 left-0 z-[90] -translate-x-1/2 -translate-y-1/2 mix-blend-difference"
         style={{
-          width: hover ? 18 : 2,
-          height: hover ? 18 : 22,
+          width: hover ? 6 : 8,
+          height: hover ? 6 : 8,
           background: "#fff",
-          animation: idle && !hover ? "cursor-blink 1000ms ease-in-out infinite" : "none",
-          transition: "width 80ms ease, height 80ms ease",
+          borderRadius: hover ? 0 : 999,
+          transition: "width 180ms ease, height 180ms ease, border-radius 180ms ease",
         }}
       />
     </>
