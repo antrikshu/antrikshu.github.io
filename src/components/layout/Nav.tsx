@@ -35,6 +35,13 @@ export function Nav() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <a
+            href={profile.hireMailto}
+            data-cursor="email"
+            className="hidden border border-ink bg-ink px-3 py-2 font-display text-[0.62rem] tracking-[0.14em] uppercase text-paper sm:inline-flex dark:border-paper dark:bg-paper dark:text-ink"
+          >
+            Hire me
+          </a>
           <CurtainToggle />
           <button
             type="button"
@@ -62,6 +69,27 @@ export function Nav() {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href={profile.hireMailto}
+                data-cursor="email"
+                onClick={close}
+                className="block py-3 font-display text-sm tracking-[0.16em] uppercase"
+              >
+                Hire me
+              </a>
+            </li>
+            <li>
+              <a
+                href={profile.resume}
+                download="Antriksh-Upadhyay-Resume.pdf"
+                data-cursor="button"
+                onClick={close}
+                className="block py-3 font-display text-sm tracking-[0.16em] uppercase"
+              >
+                Download resume
+              </a>
+            </li>
           </ul>
         </nav>
       ) : null}

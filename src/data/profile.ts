@@ -13,6 +13,9 @@ export const profile = {
   phoneDisplay: "+91 75368 12693",
   linkedin: "https://www.linkedin.com/in/antriksh-upadhyay-065681231/",
   instagram: "https://www.instagram.com/aryan_upadhyay07/",
+  resume: "/Antriksh-Upadhyay-Resume.pdf",
+  hireMailto:
+    "mailto:antrikshupadhyay007@gmail.com?subject=Hiring%20Antriksh%20Upadhyay&body=Hi%20Antriksh%2C%0A%0AI%20would%20like%20to%20discuss%20a%20role%20with%20you.",
   languages: ["Hindi", "English"],
   stats: [
     { value: "80–100", label: "Calls / day" },

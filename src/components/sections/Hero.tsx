@@ -48,18 +48,28 @@ export function Hero() {
         <div className="mt-8 flex w-full max-w-md flex-col gap-3 sm:mt-10 sm:max-w-none sm:flex-row sm:flex-wrap">
           <Magnetic>
             <a
-              href={`mailto:${profile.email}`}
+              href={profile.hireMailto}
               data-cursor="email"
               className="inline-flex w-full items-center justify-center bg-ink px-7 py-3 text-xs font-bold tracking-[0.2em] uppercase text-paper sm:w-auto sm:tracking-[0.28em] dark:bg-paper dark:text-ink"
             >
-              Email me
+              Hire me
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a
+              href={profile.resume}
+              download="Antriksh-Upadhyay-Resume.pdf"
+              data-cursor="button"
+              className="inline-flex w-full items-center justify-center border border-ink px-7 py-3 text-xs font-bold tracking-[0.2em] uppercase sm:w-auto sm:tracking-[0.28em] dark:border-paper"
+            >
+              Download resume
             </a>
           </Magnetic>
           <Magnetic>
             <a
               href={`tel:${profile.phone}`}
               data-cursor="button"
-              className="inline-flex w-full items-center justify-center border border-ink px-7 py-3 text-xs font-bold tracking-[0.2em] uppercase sm:w-auto sm:tracking-[0.28em] dark:border-paper"
+              className="inline-flex w-full items-center justify-center border border-ink/40 px-7 py-3 text-xs font-bold tracking-[0.2em] uppercase sm:w-auto sm:tracking-[0.28em] dark:border-paper/40"
             >
               Call now
             </a>

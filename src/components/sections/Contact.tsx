@@ -1,9 +1,33 @@
-import { Instagram, Linkedin, Mail, Phone } from "lucide-react";
+import { Briefcase, FileDown, Instagram, Linkedin, Mail, Phone } from "lucide-react";
 import { profile } from "@/data/profile";
 import { Magnetic } from "@/components/cursor/Magnetic";
 import { Section } from "@/components/layout/Section";
 
-const contacts = [
+type ContactItem = {
+  href: string;
+  label: string;
+  kicker: string;
+  cursor: "email" | "button" | "link";
+  icon: typeof Mail;
+  download?: string;
+};
+
+const contacts: ContactItem[] = [
+  {
+    href: profile.hireMailto,
+    label: "Start a hiring conversation",
+    kicker: "Hire me",
+    cursor: "email" as const,
+    icon: Briefcase,
+  },
+  {
+    href: profile.resume,
+    label: "Antriksh-Upadhyay-Resume.pdf",
+    kicker: "Resume",
+    cursor: "button" as const,
+    icon: FileDown,
+    download: "Antriksh-Upadhyay-Resume.pdf",
+  },
   {
     href: `mailto:${profile.email}`,
     label: profile.email,
@@ -47,6 +71,7 @@ export function Contact() {
           <Magnetic key={item.href} strength={0.12}>
             <a
               href={item.href}
+              download={item.download}
               target={item.href.startsWith("http") ? "_blank" : undefined}
               rel={item.href.startsWith("http") ? "noreferrer" : undefined}
               data-cursor={item.cursor}
