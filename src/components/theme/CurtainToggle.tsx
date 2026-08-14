@@ -31,7 +31,7 @@ export function CurtainToggle() {
         onClick={toggle}
         data-cursor="button"
         aria-label={`Switch to ${next} theme`}
-        className="relative z-30 flex size-11 items-center justify-center border-2 border-gold text-gold transition-colors hover:bg-gold hover:text-ink"
+        className="relative z-30 flex size-11 items-center justify-center border border-ink transition-colors hover:bg-ink hover:text-paper dark:border-paper dark:hover:bg-paper dark:hover:text-ink"
       >
         {theme === "dark" ? <Sun size={18} strokeWidth={2.4} /> : <Moon size={18} strokeWidth={2.4} />}
       </button>
@@ -44,7 +44,7 @@ export function CurtainToggle() {
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-            style={{ background: next === "dark" ? "#0c0b0a" : "#f4efe4" }}
+            style={{ background: next === "dark" ? "#090909" : "#f7f7f5" }}
           />
         ) : null}
       </AnimatePresence>

@@ -2,7 +2,6 @@ export const profile = {
   legalName: "Antriksh Upadhyay",
   firstName: "Antriksh",
   title: "Customer Support Executive → Cloud Engineer",
-  location: "Aligarh, Uttar Pradesh",
   years: "3+ years",
   nicknames: ["Antriksh", "Aryan", "Khudaa", "Vikas"] as const,
   tagline: "Three years on the floor. Next stop: AWS.",
@@ -16,27 +15,34 @@ export const profile = {
   instagram: "https://www.instagram.com/aryan_upadhyay07/",
   languages: ["Hindi", "English"],
   stats: [
-    { value: "80–100", label: "Calls per day" },
-    { value: "3 min", label: "Average handle time" },
-    { value: "Priority", label: "Air India Connect" },
-    { value: "Amadeus", label: "GDS proficient" },
+    { value: "80–100", label: "Calls / day" },
+    { value: "3 min", label: "Handle time" },
+    { value: "Priority", label: "Air India" },
+    { value: "Amadeus", label: "GDS" },
   ],
-  skills: [
-    "Strong analytical",
-    "Decision making",
-    "Time management",
-    "HTML",
-    "CSS",
-    "Microsoft Office",
-    "AWS IAM",
-    "EC2 / Lambda",
-    "VPC / Route 53",
-    "S3",
-    "RDS / DynamoDB",
-    "Terraform",
-    "Git / CI/CD",
-    "Java",
-    "Selenium",
+  skillGroups: [
+    {
+      title: "Support floor",
+      note: "What he already ships every day",
+      items: [
+        "High-volume voice",
+        "Email & chat",
+        "CRM / BMS",
+        "Amadeus GDS",
+        "Escalation control",
+        "Time management",
+      ],
+    },
+    {
+      title: "Quality & Playwright",
+      note: "Automation track in motion",
+      items: ["Playwright", "Selenium", "Java", "TestNG", "RestAssured", "Git / CI/CD"],
+    },
+    {
+      title: "Cloud track",
+      note: "Heading toward Cloud Support / Engineer",
+      items: ["AWS core", "EC2 / Lambda", "VPC / Route 53", "S3", "RDS / DynamoDB", "Terraform"],
+    },
   ],
   competencies: [
     "Multi-channel support (voice, email, chat, social)",
@@ -45,9 +51,8 @@ export const profile = {
     "Problem resolution and escalation",
     "Cross-functional collaboration",
     "GDS software (Amadeus)",
-    "YURT customer tracking",
-    "AWS IAM, compute, networking, and storage",
-    "Infrastructure as Code (Terraform / CloudFormation)",
+    "Playwright end-to-end testing",
+    "QA automation (Java / Selenium)",
   ],
   experience: [
     {
@@ -87,7 +92,7 @@ export const profile = {
   ],
   education: [
     {
-      school: "Aligarh College of Engineering and Technology",
+      school: "College of Engineering and Technology",
       credential: "Bachelor of Computer Application",
       dates: "2018 – 2021",
     },
@@ -109,32 +114,17 @@ export const profile = {
   },
   learning: {
     headline: "Becoming a Cloud Engineer",
-    now: "Completing an AWS Cloud Engineer Masterclass and a QA automation track while hunting for Cloud Support / Cloud Engineer roles.",
+    now: "Training toward Cloud Support and Cloud Engineer roles — AWS fundamentals, Playwright automation, and a Terraform capstone.",
     nextCerts: ["AWS Cloud Practitioner", "AWS Solutions Architect Associate"],
     capstone: "Student Portal on AWS with Terraform, GitHub, and an architecture diagram.",
-    awsSteps: [
-      { step: "01", topic: "IAM & Security" },
-      { step: "02", topic: "Compute — EC2, Lambda, ECS/EKS" },
-      { step: "03", topic: "Networking — VPC, Route 53, CloudFront, ELB" },
-      { step: "04", topic: "Storage — S3, EBS, EFS" },
-      { step: "05", topic: "Databases — RDS, DynamoDB" },
-      { step: "06", topic: "Monitoring & IaC — CloudWatch, CloudTrail, CloudFormation, Terraform, SSM" },
-    ],
-    extras: [
-      "AWS core services and networking fundamentals",
-      "Java for automation testers",
-      "Selenium, TestNG, RestAssured",
-      "Git, CI/CD, and database testing",
-      "Computer networking",
-    ],
   },
 } as const;
 
 export const navLinks = [
   { href: "#about", label: "About" },
   { href: "#path", label: "Path" },
-  { href: "#experience", label: "Experience" },
+  { href: "#experience", label: "Work" },
   { href: "#skills", label: "Skills" },
-  { href: "#education", label: "Education" },
+  { href: "#education", label: "School" },
   { href: "#contact", label: "Contact" },
 ] as const;

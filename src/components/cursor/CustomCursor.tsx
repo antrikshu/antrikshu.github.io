@@ -3,20 +3,16 @@ import { isFinePointer, prefersReducedMotion } from "@/lib/motion";
 
 type CursorKind = "default" | "link" | "button" | "email";
 
-const labels: Record<CursorKind, string> = {
-  default: "",
-  link: "VIEW",
-  button: "GO",
-  email: "MAIL",
-};
-
 export function CustomCursor() {
-  const dotRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const ghostRef = useRef<HTMLDivElement>(null);
   const pos = useRef({ x: 0, y: 0 });
-  const ring = useRef({ x: 0, y: 0 });
+  const ghost = useRef({ x: 0, y: 0 });
+  const moving = useRef(false);
+  const idleTimer = useRef(0);
   const [kind, setKind] = useState<CursorKind>("default");
   const [enabled, setEnabled] = useState(false);
+  const [idle, setIdle] = useState(true);
 
   useEffect(() => {
     if (!isFinePointer() || prefersReducedMotion()) return;
@@ -25,6 +21,13 @@ export function CustomCursor() {
 
     const onMove = (event: PointerEvent) => {
       pos.current = { x: event.clientX, y: event.clientY };
+      moving.current = true;
+      setIdle(false);
+      window.clearTimeout(idleTimer.current);
+      idleTimer.current = window.setTimeout(() => {
+        moving.current = false;
+        setIdle(true);
+      }, 180);
     };
 
     const onOver = (event: PointerEvent) => {
@@ -39,13 +42,13 @@ export function CustomCursor() {
 
     let frame = 0;
     const tick = () => {
-      ring.current.x += (pos.current.x - ring.current.x) * 0.18;
-      ring.current.y += (pos.current.y - ring.current.y) * 0.18;
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0)`;
+      ghost.current.x += (pos.current.x - ghost.current.x) * 0.22;
+      ghost.current.y += (pos.current.y - ghost.current.y) * 0.22;
+      if (barRef.current) {
+        barRef.current.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0)`;
       }
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ring.current.x}px, ${ring.current.y}px, 0)`;
+      if (ghostRef.current) {
+        ghostRef.current.style.transform = `translate3d(${ghost.current.x}px, ${ghost.current.y}px, 0)`;
       }
       frame = requestAnimationFrame(tick);
     };
@@ -53,6 +56,7 @@ export function CustomCursor() {
 
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(idleTimer.current);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerover", onOver);
       document.body.classList.remove("has-custom-cursor");
@@ -61,26 +65,32 @@ export function CustomCursor() {
 
   if (!enabled) return null;
 
-  const expanded = kind !== "default";
+  const hover = kind !== "default";
 
   return (
     <>
       <div
-        ref={dotRef}
-        className="pointer-events-none fixed top-0 left-0 z-[90] size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold"
+        ref={ghostRef}
+        className="pointer-events-none fixed top-0 left-0 z-[89] -translate-x-1/2 -translate-y-1/2 mix-blend-difference"
+        style={{
+          width: hover ? 28 : 10,
+          height: hover ? 28 : 22,
+          border: "1px solid #fff",
+          opacity: 0.45,
+          transition: "width 80ms ease, height 80ms ease",
+        }}
       />
       <div
-        ref={ringRef}
-        className="pointer-events-none fixed top-0 left-0 z-[90] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-gold text-[0.55rem] font-bold tracking-[0.28em] text-gold mix-blend-difference transition-[width,height,background] duration-200"
+        ref={barRef}
+        className="pointer-events-none fixed top-0 left-0 z-[90] -translate-x-1/2 -translate-y-1/2 mix-blend-difference"
         style={{
-          width: expanded ? 72 : 36,
-          height: expanded ? 72 : 36,
-          borderRadius: 999,
-          background: expanded ? "rgba(196,163,90,0.12)" : "transparent",
+          width: hover ? 18 : 2,
+          height: hover ? 18 : 22,
+          background: "#fff",
+          animation: idle && !hover ? "cursor-blink 1000ms ease-in-out infinite" : "none",
+          transition: "width 80ms ease, height 80ms ease",
         }}
-      >
-        {labels[kind]}
-      </div>
+      />
     </>
   );
 }

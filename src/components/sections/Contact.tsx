@@ -38,7 +38,7 @@ export function Contact() {
     <section id="contact" className="relative z-10 px-5 py-24 md:px-8">
       <div className="mx-auto max-w-6xl">
         <p className="section-kicker">Contact</p>
-        <h2 className="mt-4 font-hero text-4xl font-extrabold tracking-tight uppercase md:text-6xl">
+        <h2 className="mt-4 font-hero text-[clamp(2.2rem,6vw,4.6rem)] leading-[0.95] font-extrabold tracking-tight uppercase">
           Hire the next cloud.
         </h2>
         <p className="mt-4 max-w-2xl text-lg text-ink/75 dark:text-paper/75">{profile.hiringLine}</p>
@@ -50,11 +50,11 @@ export function Contact() {
                 target={item.href.startsWith("http") ? "_blank" : undefined}
                 rel={item.href.startsWith("http") ? "noreferrer" : undefined}
                 data-cursor={item.cursor}
-                className="flex items-center gap-4 border-2 border-gold/40 bg-paper/60 px-5 py-6 dark:bg-ink/50"
+                className="flex items-center gap-4 border border-ink/20 bg-paper/60 px-5 py-6 dark:border-paper/20 dark:bg-ink/50"
               >
-                <item.icon className="text-gold" size={22} strokeWidth={2.2} />
+                <item.icon size={22} strokeWidth={2.2} />
                 <span>
-                  <span className="block text-[0.65rem] font-bold tracking-[0.3em] uppercase text-gold">
+                  <span className="block font-display text-[0.65rem] tracking-[0.24em] uppercase opacity-60">
                     {item.kicker}
                   </span>
                   <span className="mt-1 block text-base font-bold">{item.label}</span>

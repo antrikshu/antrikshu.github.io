@@ -23,13 +23,16 @@ export function Stats() {
 
   return (
     <section className="relative z-10 px-5 py-8 md:px-8">
-      <div ref={rootRef} className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div ref={rootRef} className="mx-auto grid max-w-6xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {profile.stats.map((stat) => (
-          <SpotlightCard key={stat.label} className="p-6">
-            <p data-stat className="font-hero text-3xl font-extrabold tracking-tight uppercase md:text-4xl">
+          <SpotlightCard key={stat.label} className="p-5">
+            <p
+              data-stat
+              className="font-hero text-[clamp(1.4rem,4vw,2.4rem)] leading-none font-extrabold tracking-tight uppercase"
+            >
               {stat.value}
             </p>
-            <p className="mt-2 text-[0.68rem] font-bold tracking-[0.28em] uppercase text-gold">{stat.label}</p>
+            <p className="mt-2 font-display text-[0.65rem] tracking-[0.22em] uppercase opacity-60">{stat.label}</p>
           </SpotlightCard>
         ))}
       </div>

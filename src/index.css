@@ -3,14 +3,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Cinzel", serif;
+  --font-display: "IBM Plex Mono", ui-monospace, monospace;
   --font-hero: "Syne", sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --color-gold: #c4a35a;
-  --color-gold-bright: #e4c87a;
-  --color-ink: #0c0b0a;
-  --color-paper: #f4efe4;
-  --color-muted-ink: #6b6458;
+  --color-ink: #090909;
+  --color-paper: #f7f7f5;
+  --color-muted-ink: #6a6a6a;
 }
 
 html {
@@ -42,27 +40,46 @@ body.has-custom-cursor button {
 }
 
 ::selection {
-  background: var(--color-gold);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.dark ::selection {
+  background: var(--color-paper);
   color: var(--color-ink);
 }
 
-.gold-rule {
+.ink-rule {
   height: 2px;
   width: 4.5rem;
-  background: var(--color-gold);
+  background: currentColor;
 }
 
 .section-kicker {
   font-family: var(--font-display);
-  font-size: 0.72rem;
-  letter-spacing: 0.42em;
+  font-size: 0.68rem;
+  letter-spacing: 0.36em;
   text-transform: uppercase;
-  color: var(--color-gold);
-  font-weight: 900;
+  font-weight: 500;
+  opacity: 0.7;
 }
 
 h1,
 h2,
 h3 {
   font-weight: 800;
+}
+
+@keyframes cursor-blink {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  50%,
+  90% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }
