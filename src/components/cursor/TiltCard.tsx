@@ -11,6 +11,8 @@ export function TiltCard({ children, className = "" }: TiltCardProps) {
 
   function onMove(event: PointerEvent<HTMLDivElement>) {
     if (prefersReducedMotion()) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (window.innerWidth < 768) return;
     const node = ref.current;
     if (!node) return;
     const rect = node.getBoundingClientRect();

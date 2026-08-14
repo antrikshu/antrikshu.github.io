@@ -13,28 +13,28 @@ export function CursorTrail() {
     let last = 0;
     const onMove = (event: PointerEvent) => {
       const now = performance.now();
-      if (now - last < 28) return;
+      if (now - last < 40) return;
       last = now;
       const spark = document.createElement("span");
       spark.style.cssText = [
         "position:fixed",
         "pointer-events:none",
-        "width:7px",
-        "height:7px",
+        "width:4px",
+        "height:4px",
+        "border-radius:999px",
         "background:#fff",
         "mix-blend-mode:difference",
         `left:${event.clientX}px`,
         `top:${event.clientY}px`,
-        "transform:translate(-50%,-50%) rotate(45deg)",
+        "transform:translate(-50%,-50%)",
         "z-index:70",
       ].join(";");
       layer.appendChild(spark);
       anime({
         targets: spark,
-        opacity: [0.7, 0],
+        opacity: [0.55, 0],
         scale: [1, 0.2],
-        rotate: "+=120",
-        duration: 420,
+        duration: 380,
         easing: "easeOutQuad",
         complete: () => spark.remove(),
       });

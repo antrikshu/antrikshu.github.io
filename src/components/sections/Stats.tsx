@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import anime from "animejs";
 import { profile } from "@/data/profile";
 import { SpotlightCard } from "@/components/cursor/SpotlightCard";
+import { Section } from "@/components/layout/Section";
 import { prefersReducedMotion } from "@/lib/motion";
 
 export function Stats() {
@@ -22,20 +23,22 @@ export function Stats() {
   }, []);
 
   return (
-    <section className="relative z-10 px-5 py-8 md:px-8">
-      <div ref={rootRef} className="mx-auto grid max-w-6xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <Section className="!py-8 sm:!py-10 md:!py-12">
+      <div ref={rootRef} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {profile.stats.map((stat) => (
-          <SpotlightCard key={stat.label} className="p-5">
+          <SpotlightCard key={stat.label} className="p-4 sm:p-5">
             <p
               data-stat
-              className="font-hero text-[clamp(1.4rem,4vw,2.4rem)] leading-none font-extrabold tracking-tight uppercase"
+              className="font-hero text-[clamp(1.3rem,5vw,2.4rem)] leading-none font-extrabold tracking-tight uppercase"
             >
               {stat.value}
             </p>
-            <p className="mt-2 font-display text-[0.65rem] tracking-[0.22em] uppercase opacity-60">{stat.label}</p>
+            <p className="mt-2 font-display text-[0.62rem] tracking-[0.14em] uppercase opacity-60 sm:tracking-[0.22em]">
+              {stat.label}
+            </p>
           </SpotlightCard>
         ))}
       </div>
-    </section>
+    </Section>
   );
 }

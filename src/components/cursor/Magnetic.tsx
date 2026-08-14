@@ -12,6 +12,8 @@ export function Magnetic({ children, className = "", strength = 0.35 }: Magnetic
 
   function onMove(event: PointerEvent<HTMLDivElement>) {
     if (prefersReducedMotion()) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (window.innerWidth < 1024) return;
     const node = ref.current;
     if (!node) return;
     const rect = node.getBoundingClientRect();
