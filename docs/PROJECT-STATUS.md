@@ -1,16 +1,18 @@
 ## Last updated
-14 Aug 2026 — Cursor
+15 Aug 2026 — Cursor
 
 ## Done
 - Live at https://antrikshu.github.io
-- Redesign: black and white, formally funky Swiss/brutalist layout
-- Hero name no longer clips; Aligarh removed site-wide
-- IAM 6-tab grid removed; skills rebuilt as Support / Playwright / Cloud
-- Background portrait cropped to the face at 10% opacity (grayscale)
-- Cursor switched to a VSCode-style blinking bar (kotaindah55/animated-cursor)
+- Dual theme: dark = orange designer (readable white on black); light = previous B&W (Syne, cream paper, black accent)
+- Theme tokens flip on `html.dark` so `text-ink` / `bg-paper` stay visible in both modes
+- Orange paint blobs only show in dark theme
 
 ## In progress
-- Push this redesign to GitHub Pages
+- Push dual-theme fix to GitHub Pages
 
 ## Next
-- Confirm live site after deploy
+- Confirm live site after deploy: dark text is white, light looks like the B&W version
+
+## Decisions
+- Default theme remains dark
+- Light theme restores B&W tokens/fonts, not a second layout tree

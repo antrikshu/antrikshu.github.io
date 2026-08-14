@@ -7,7 +7,7 @@ const icons = [Headphones, Timer, Plane, Database];
 export function Stats() {
   return (
     <Section className="!py-6 sm:!py-8">
-      <div className="grid gap-4 rounded-2xl border border-white/8 bg-char px-4 py-6 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+      <div className="grid gap-4 rounded-2xl border border-ink/10 bg-char px-4 py-6 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
         {profile.stats.map((stat, index) => {
           const Icon = icons[index] ?? Headphones;
           return (
@@ -17,7 +17,7 @@ export function Stats() {
               </span>
               <div>
                 <p className="font-hero text-xl font-extrabold">{stat.value}</p>
-                <p className="text-[0.68rem] font-semibold tracking-[0.16em] uppercase text-white/50">{stat.label}</p>
+                <p className="text-[0.68rem] font-semibold tracking-[0.16em] uppercase text-ink/50">{stat.label}</p>
               </div>
             </div>
           );

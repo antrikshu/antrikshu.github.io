@@ -11,7 +11,7 @@ export function CtaBanner() {
         <a
           href={profile.hireMailto}
           data-cursor="email"
-          className="inline-flex shrink-0 items-center gap-2 rounded-md bg-ink px-6 py-3 text-xs font-bold tracking-[0.16em] uppercase"
+          className="inline-flex shrink-0 items-center gap-2 rounded-md bg-paper px-6 py-3 text-xs font-bold tracking-[0.16em] uppercase text-ink"
         >
           Get in touch
           <ArrowUpRight size={16} />

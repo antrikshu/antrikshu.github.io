@@ -65,7 +65,7 @@ export function Contact() {
       <h2 className="mt-4 font-hero text-[clamp(2rem,6vw,3.8rem)] leading-[1.05] font-extrabold tracking-tight">
         Let&apos;s build something.
       </h2>
-      <p className="mt-4 max-w-2xl text-ink/70 dark:text-white/65">{profile.hiringLine}</p>
+      <p className="mt-4 max-w-2xl text-ink/70">{profile.hiringLine}</p>
       <div className="mt-10 grid gap-4 md:grid-cols-2">
         {contacts.map((item) => (
           <Magnetic key={item.href} strength={0.1}>
@@ -75,7 +75,7 @@ export function Contact() {
               target={item.href.startsWith("http") ? "_blank" : undefined}
               rel={item.href.startsWith("http") ? "noreferrer" : undefined}
               data-cursor={item.cursor}
-              className="flex min-w-0 items-center gap-4 rounded-xl border border-white/8 bg-char px-4 py-5 sm:px-5"
+              className="flex min-w-0 items-center gap-4 rounded-xl border border-ink/10 bg-char px-4 py-5 sm:px-5"
             >
               <item.icon className="shrink-0 text-accent" size={22} strokeWidth={2.2} />
               <span className="min-w-0">

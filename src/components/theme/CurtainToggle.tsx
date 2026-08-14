@@ -27,7 +27,7 @@ export function CurtainToggle() {
         onClick={toggle}
         data-cursor="button"
         aria-label={`Switch to ${next} theme`}
-        className="relative z-30 flex size-11 items-center justify-center rounded-md border border-white/15 text-white transition-colors hover:border-accent hover:text-accent"
+        className="relative z-30 flex size-11 items-center justify-center rounded-md border border-ink/20 text-ink transition-colors hover:border-accent hover:text-accent"
       >
         {theme === "dark" ? <Sun size={18} strokeWidth={2.4} /> : <Moon size={18} strokeWidth={2.4} />}
       </button>

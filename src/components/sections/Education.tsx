@@ -14,14 +14,14 @@ export function Education() {
           <SpotlightCard key={item.school} className="p-6">
             <p className="text-xs font-semibold tracking-[0.16em] uppercase text-accent">{item.dates}</p>
             <h3 className="mt-3 font-hero text-lg font-extrabold">{item.credential}</h3>
-            <p className="mt-2 text-sm text-white/55">{item.school}</p>
+            <p className="mt-2 text-sm text-ink/55">{item.school}</p>
           </SpotlightCard>
         ))}
       </div>
       <SpotlightCard className="mt-4 p-6">
         <p className="text-xs font-semibold tracking-[0.16em] uppercase text-accent">Certification</p>
         <h3 className="mt-3 font-hero text-2xl font-extrabold">{profile.certification.name}</h3>
-        <p className="mt-2 text-sm text-white/55">
+        <p className="mt-2 text-sm text-ink/55">
           {profile.certification.detail} · {profile.certification.date}
         </p>
       </SpotlightCard>

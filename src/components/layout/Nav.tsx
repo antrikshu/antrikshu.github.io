@@ -7,9 +7,9 @@ export function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-ink/80 backdrop-blur-md dark:border-white/5">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-ink/10 bg-paper/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6 md:px-8">
-        <a href="#top" data-cursor="link" className="flex items-center gap-2 font-hero text-lg font-extrabold tracking-tight">
+        <a href="#top" data-cursor="link" className="flex items-center gap-2 font-hero text-lg font-extrabold tracking-tight text-ink">
           <span className="flex size-9 items-center justify-center rounded-md bg-accent text-sm text-white">AU</span>
           <span className="hidden sm:inline">Antriksh</span>
         </a>
@@ -19,7 +19,7 @@ export function Nav() {
               key={link.href}
               href={link.href}
               data-cursor="link"
-              className="text-[0.72rem] font-semibold tracking-[0.16em] uppercase text-white/70 transition-colors hover:text-accent"
+              className="text-[0.72rem] font-semibold tracking-[0.16em] uppercase text-ink/70 transition-colors hover:text-accent"
             >
               {link.label}
             </a>
@@ -37,7 +37,7 @@ export function Nav() {
           <CurtainToggle />
           <button
             type="button"
-            className="flex size-11 items-center justify-center rounded-md border border-white/15 lg:hidden"
+            className="flex size-11 items-center justify-center rounded-md border border-ink/20 lg:hidden"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((value) => !value)}
@@ -47,7 +47,7 @@ export function Nav() {
         </div>
       </div>
       {open ? (
-        <nav className="border-t border-white/10 px-4 py-4 lg:hidden">
+        <nav className="border-t border-ink/10 px-4 py-4 lg:hidden">
           <ul className="flex flex-col">
             {navLinks.map((link) => (
               <li key={link.href}>

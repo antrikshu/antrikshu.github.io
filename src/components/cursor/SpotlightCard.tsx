@@ -22,14 +22,14 @@ export function SpotlightCard({ children, className = "" }: SpotlightCardProps) 
     <div
       ref={ref}
       onPointerMove={onMove}
-      className={`group relative overflow-hidden rounded-xl border border-white/8 bg-card ${className}`}
+      className={`group relative overflow-hidden rounded-xl border border-ink/10 bg-card ${className}`}
       style={{ "--spot-x": "50%", "--spot-y": "50%" } as CSSProperties}
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(420px circle at var(--spot-x) var(--spot-y), rgba(255,95,31,0.18), transparent 55%)",
+            "radial-gradient(420px circle at var(--spot-x) var(--spot-y), color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 55%)",
         }}
       />
       <div className="relative z-10 min-w-0">{children}</div>

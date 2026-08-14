@@ -16,7 +16,7 @@ export function Skills() {
                 <span>{skill.name}</span>
                 <span className="text-accent">{skill.level}%</span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-white/10">
+              <div className="h-2 overflow-hidden rounded-full bg-ink/10">
                 <div className="h-full rounded-full bg-accent" style={{ width: `${skill.level}%` }} />
               </div>
             </div>
@@ -24,7 +24,7 @@ export function Skills() {
         </div>
         <div className="flex flex-wrap content-start gap-2">
           {profile.competencies.map((item) => (
-            <span key={item} className="rounded-full border border-white/10 bg-char px-3 py-2 text-[0.68rem] font-medium uppercase tracking-[0.08em] text-white/70">
+            <span key={item} className="rounded-full border border-ink/10 bg-char px-3 py-2 text-[0.68rem] font-medium uppercase tracking-[0.08em] text-ink/70">
               {item}
             </span>
           ))}

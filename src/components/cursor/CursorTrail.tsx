@@ -22,7 +22,7 @@ export function CursorTrail() {
         "width:4px",
         "height:4px",
         "border-radius:999px",
-        "background:#ff5f1f",
+        "background:var(--color-accent)",
         "mix-blend-mode:normal",
         `left:${event.clientX}px`,
         `top:${event.clientY}px`,

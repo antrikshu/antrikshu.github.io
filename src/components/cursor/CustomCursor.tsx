@@ -57,7 +57,7 @@ export function CustomCursor() {
         style={{
           width: hover ? 44 : 28,
           height: hover ? 44 : 28,
-          border: "1.5px solid #ff5f1f",
+          border: "1.5px solid var(--color-accent)",
           transition: "width 180ms ease, height 180ms ease",
         }}
       />
