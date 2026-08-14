@@ -17,14 +17,14 @@ const contacts: ContactItem[] = [
     href: profile.hireMailto,
     label: "Start a hiring conversation",
     kicker: "Hire me",
-    cursor: "email" as const,
+    cursor: "email",
     icon: Briefcase,
   },
   {
     href: profile.resume,
     label: "Antriksh-Upadhyay-Resume.pdf",
     kicker: "Resume",
-    cursor: "button" as const,
+    cursor: "button",
     icon: FileDown,
     download: "Antriksh-Upadhyay-Resume.pdf",
   },
@@ -32,28 +32,28 @@ const contacts: ContactItem[] = [
     href: `mailto:${profile.email}`,
     label: profile.email,
     kicker: "Email",
-    cursor: "email" as const,
+    cursor: "email",
     icon: Mail,
   },
   {
     href: `tel:${profile.phone}`,
     label: profile.phoneDisplay,
     kicker: "Phone",
-    cursor: "button" as const,
+    cursor: "button",
     icon: Phone,
   },
   {
     href: profile.linkedin,
     label: "LinkedIn",
     kicker: "Network",
-    cursor: "link" as const,
+    cursor: "link",
     icon: Linkedin,
   },
   {
     href: profile.instagram,
     label: "@aryan_upadhyay07",
     kicker: "Instagram",
-    cursor: "link" as const,
+    cursor: "link",
     icon: Instagram,
   },
 ];
@@ -62,27 +62,27 @@ export function Contact() {
   return (
     <Section id="contact">
       <p className="section-kicker">Contact</p>
-      <h2 className="mt-4 font-hero text-[clamp(1.9rem,7vw,4.6rem)] leading-[0.95] font-extrabold tracking-tight uppercase">
-        Hire the next cloud.
+      <h2 className="mt-4 font-hero text-[clamp(2rem,6vw,3.8rem)] leading-[1.05] font-extrabold tracking-tight">
+        Let&apos;s build something.
       </h2>
-      <p className="mt-4 max-w-2xl text-base text-ink/75 sm:text-lg dark:text-paper/75">{profile.hiringLine}</p>
-      <div className="mt-8 grid gap-4 sm:mt-12 md:grid-cols-2">
+      <p className="mt-4 max-w-2xl text-ink/70 dark:text-white/65">{profile.hiringLine}</p>
+      <div className="mt-10 grid gap-4 md:grid-cols-2">
         {contacts.map((item) => (
-          <Magnetic key={item.href} strength={0.12}>
+          <Magnetic key={item.href} strength={0.1}>
             <a
               href={item.href}
               download={item.download}
               target={item.href.startsWith("http") ? "_blank" : undefined}
               rel={item.href.startsWith("http") ? "noreferrer" : undefined}
               data-cursor={item.cursor}
-              className="flex min-w-0 items-center gap-4 border border-ink/20 bg-paper/60 px-4 py-5 sm:px-5 sm:py-6 dark:border-paper/20 dark:bg-ink/50"
+              className="flex min-w-0 items-center gap-4 rounded-xl border border-white/8 bg-char px-4 py-5 sm:px-5"
             >
-              <item.icon className="shrink-0" size={22} strokeWidth={2.2} />
+              <item.icon className="shrink-0 text-accent" size={22} strokeWidth={2.2} />
               <span className="min-w-0">
-                <span className="block font-display text-[0.62rem] tracking-[0.16em] uppercase opacity-60 sm:tracking-[0.24em]">
+                <span className="block text-[0.62rem] font-semibold tracking-[0.16em] uppercase text-accent">
                   {item.kicker}
                 </span>
-                <span className="mt-1 block truncate text-sm font-bold sm:text-base">{item.label}</span>
+                <span className="mt-1 block truncate text-sm font-bold">{item.label}</span>
               </span>
             </a>
           </Magnetic>

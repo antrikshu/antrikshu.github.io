@@ -47,6 +47,32 @@ export const profile = {
       items: ["AWS core", "EC2 / Lambda", "VPC / Route 53", "S3", "RDS / DynamoDB", "Terraform"],
     },
   ],
+  skillBars: [
+    { name: "Customer Support", level: 95 },
+    { name: "CRM / BMS", level: 90 },
+    { name: "Amadeus GDS", level: 86 },
+    { name: "Playwright", level: 64 },
+    { name: "Java / Selenium", level: 58 },
+    { name: "AWS / Terraform", level: 55 },
+  ],
+  services: [
+    {
+      title: "Customer Support",
+      text: "High-volume voice, email, and chat with a 3-minute handle time and first-contact focus.",
+    },
+    {
+      title: "Premium Travel Ops",
+      text: "Air India Priority Connect, Amadeus GDS, itineraries, fare rules, and airport coordination.",
+    },
+    {
+      title: "Quality Automation",
+      text: "Playwright, Selenium, Java, TestNG, and RestAssured for reliable end-to-end coverage.",
+    },
+    {
+      title: "Cloud Support Path",
+      text: "AWS fundamentals, Terraform, and a Student Portal capstone aimed at Cloud Engineer roles.",
+    },
+  ],
   competencies: [
     "Multi-channel support (voice, email, chat, social)",
     "CRM proficiency (BMS tool)",
@@ -124,10 +150,10 @@ export const profile = {
 } as const;
 
 export const navLinks = [
+  { href: "#top", label: "Home" },
   { href: "#about", label: "About" },
-  { href: "#path", label: "Path" },
+  { href: "#path", label: "Services" },
   { href: "#experience", label: "Work" },
   { href: "#skills", label: "Skills" },
-  { href: "#education", label: "School" },
   { href: "#contact", label: "Contact" },
 ] as const;

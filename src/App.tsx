@@ -1,6 +1,7 @@
 import { CustomCursor } from "@/components/cursor/CustomCursor";
 import { CursorTrail } from "@/components/cursor/CursorTrail";
 import { Background } from "@/components/layout/Background";
+import { CtaBanner } from "@/components/layout/CtaBanner";
 import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
 import { About } from "@/components/sections/About";
@@ -29,6 +30,7 @@ export default function App() {
         <Skills />
         <Education />
         <Contact />
+        <CtaBanner />
       </main>
       <Footer />
     </ThemeProvider>

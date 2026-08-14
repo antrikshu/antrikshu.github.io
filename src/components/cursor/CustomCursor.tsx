@@ -53,17 +53,17 @@ export function CustomCursor() {
     <>
       <div
         ref={ringRef}
-        className="pointer-events-none fixed top-0 left-0 z-[90] -translate-x-1/2 -translate-y-1/2 rounded-full mix-blend-difference"
+        className="pointer-events-none fixed top-0 left-0 z-[90] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           width: hover ? 44 : 28,
           height: hover ? 44 : 28,
-          border: "1.5px solid #fff",
+          border: "1.5px solid #ff5f1f",
           transition: "width 180ms ease, height 180ms ease",
         }}
       />
       <div
         ref={coreRef}
-        className="pointer-events-none fixed top-0 left-0 z-[91] size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white mix-blend-difference"
+        className="pointer-events-none fixed top-0 left-0 z-[91] size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent"
       />
     </>
   );

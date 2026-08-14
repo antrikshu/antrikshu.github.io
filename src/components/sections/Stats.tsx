@@ -1,43 +1,27 @@
-import { useEffect, useRef } from "react";
-import anime from "animejs";
+import { Headphones, Timer, Plane, Database } from "lucide-react";
 import { profile } from "@/data/profile";
-import { SpotlightCard } from "@/components/cursor/SpotlightCard";
 import { Section } from "@/components/layout/Section";
-import { prefersReducedMotion } from "@/lib/motion";
+
+const icons = [Headphones, Timer, Plane, Database];
 
 export function Stats() {
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-    const root = rootRef.current;
-    if (!root) return;
-    anime({
-      targets: root.querySelectorAll("[data-stat]"),
-      opacity: [0, 1],
-      translateY: [28, 0],
-      delay: anime.stagger(90),
-      duration: 640,
-      easing: "easeOutCubic",
-    });
-  }, []);
-
   return (
-    <Section className="!py-8 sm:!py-10 md:!py-12">
-      <div ref={rootRef} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {profile.stats.map((stat) => (
-          <SpotlightCard key={stat.label} className="p-4 sm:p-5">
-            <p
-              data-stat
-              className="font-hero text-[clamp(1.3rem,5vw,2.4rem)] leading-none font-extrabold tracking-tight uppercase"
-            >
-              {stat.value}
-            </p>
-            <p className="mt-2 font-display text-[0.62rem] tracking-[0.14em] uppercase opacity-60 sm:tracking-[0.22em]">
-              {stat.label}
-            </p>
-          </SpotlightCard>
-        ))}
+    <Section className="!py-6 sm:!py-8">
+      <div className="grid gap-4 rounded-2xl border border-white/8 bg-char px-4 py-6 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+        {profile.stats.map((stat, index) => {
+          const Icon = icons[index] ?? Headphones;
+          return (
+            <div key={stat.label} className="flex items-center gap-4 px-2 py-2">
+              <span className="flex size-11 items-center justify-center rounded-full bg-accent/15 text-accent">
+                <Icon size={18} />
+              </span>
+              <div>
+                <p className="font-hero text-xl font-extrabold">{stat.value}</p>
+                <p className="text-[0.68rem] font-semibold tracking-[0.16em] uppercase text-white/50">{stat.label}</p>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </Section>
   );
