@@ -10,11 +10,12 @@
 - GitHub Pages workflow for https://antrikshu.github.io
 
 ## In progress
-- None
+- Push to GitHub is blocked: this machine's GitHub CLI is logged in as `padmalights`, which has pull-only access. Collaborator `lilkunal` must run `gh auth login` then `git push -u origin main`.
 
 ## Next
-- Confirm GitHub Pages source is set to GitHub Actions if the first deploy needs it
-- Drop in the actual AWS DOCX/PDF files if they should live in this repo (they were listed in the old README but missing from disk)
+- Log in as `lilkunal` (collaborator) and push to https://github.com/antrikshu/antrikshu.github.io.git
+- In the repo: Settings → Pages → Source = GitHub Actions
+- Live URL after that: https://antrikshu.github.io
 
 ## Decisions
 - Single-page static site (no backend, mailto + tel)
