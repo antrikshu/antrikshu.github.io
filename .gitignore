@@ -4,3 +4,8 @@ desktop.ini
 .env
 .env.*
 !.env.example
+node_modules
+dist
+*.local
+.vite
+.cursor
