@@ -9,9 +9,9 @@ export function About() {
         <div>
           <p className="section-kicker">About me</p>
           <h2 className="mt-4 font-hero text-[clamp(2rem,6vw,3.8rem)] leading-[1.05] font-extrabold tracking-tight">
-            Supporting people.
+            Support.
             <br />
-            Building cloud.
+            Cloud.
           </h2>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/70">{profile.summary}</p>
           <div className="mt-8 flex flex-wrap gap-2">

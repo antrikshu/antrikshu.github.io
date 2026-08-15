@@ -57,7 +57,7 @@ export function Footer() {
         </div>
       </div>
       <p className="mx-auto mt-10 max-w-6xl text-xs text-ink/35">
-        © {new Date().getFullYear()} {profile.legalName}. Known as {profile.nicknames.join(" / ")}.
+        © {new Date().getFullYear()} {profile.legalName} · {profile.nicknames.join(" / ")}
       </p>
     </footer>
   );

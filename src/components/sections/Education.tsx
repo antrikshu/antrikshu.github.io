@@ -7,7 +7,7 @@ export function Education() {
     <Section id="education">
       <p className="section-kicker">Education</p>
       <h2 className="mt-4 font-hero text-[clamp(2rem,6vw,3.8rem)] leading-[1.05] font-extrabold tracking-tight">
-        The groundwork.
+        School.
       </h2>
       <div className="mt-10 grid gap-4 md:grid-cols-3">
         {profile.education.map((item) => (

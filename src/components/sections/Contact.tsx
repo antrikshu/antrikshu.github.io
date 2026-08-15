@@ -15,7 +15,7 @@ type ContactItem = {
 const contacts: ContactItem[] = [
   {
     href: profile.hireMailto,
-    label: "Start a hiring conversation",
+    label: "Start a hire thread",
     kicker: "Hire me",
     cursor: "email",
     icon: Briefcase,
@@ -63,9 +63,8 @@ export function Contact() {
     <Section id="contact">
       <p className="section-kicker">Contact</p>
       <h2 className="mt-4 font-hero text-[clamp(2rem,6vw,3.8rem)] leading-[1.05] font-extrabold tracking-tight">
-        Let&apos;s build something.
+        Hire me.
       </h2>
-      <p className="mt-4 max-w-2xl text-ink/70">{profile.hiringLine}</p>
       <div className="mt-10 grid gap-4 md:grid-cols-2">
         {contacts.map((item) => (
           <Magnetic key={item.href} strength={0.1}>

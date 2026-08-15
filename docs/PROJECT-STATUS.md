@@ -3,16 +3,22 @@
 
 ## Done
 - Live at https://antrikshu.github.io
-- Dual theme: dark = orange designer (readable white on black); light = previous B&W (Syne, cream paper, black accent)
-- Theme tokens flip on `html.dark` so `text-ink` / `bg-paper` stay visible in both modes
-- Orange paint blobs only show in dark theme
+- Dual theme: dark = orange designer; light = B&W
+- Type-led hero (no portrait). Hire / resume / work
+- Playwright skills: 3 columns; settings in `src/data/profile.ts`
+- Light wallpaper cropped right-only; dark is a quieter right crop
+- Playwright tool lists removed from Services, chips, intro, learning
+- Capstone proof: 4-box Student Portal / Terraform diagram on Services
+- Site copy shortened
 
 ## In progress
-- Push dual-theme fix to GitHub Pages
+- Ludo.ai hammer animation needs an exported GIF / WebM / GLB from their account (screenshot only)
 
 ## Next
-- Confirm live site after deploy: dark text is white, light looks like the B&W version
+- Drop in Ludo export on the hero right side if they send the file
+- Confirm Pages after this push
 
 ## Decisions
 - Default theme remains dark
-- Light theme restores B&W tokens/fonts, not a second layout tree
+- Skills is the only Playwright tool list
+- No fake 3D knight; no Aligarh; no IAM tabs

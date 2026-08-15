@@ -6,7 +6,7 @@ export function Experience() {
     <Section id="experience">
       <p className="section-kicker">Experience</p>
       <h2 className="mt-4 font-hero text-[clamp(2rem,6vw,3.8rem)] leading-[1.05] font-extrabold tracking-tight">
-        The floor.
+        Work.
       </h2>
       <div className="mt-10 space-y-0 border-l border-ink/15 pl-6 sm:pl-8">
         {profile.experience.map((job) => (

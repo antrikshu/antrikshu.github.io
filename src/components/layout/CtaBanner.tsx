@@ -6,7 +6,7 @@ export function CtaBanner() {
     <section className="relative z-10 px-4 pb-4 sm:px-6 md:px-8">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-2xl bg-accent px-6 py-10 text-white sm:flex-row sm:items-center sm:px-10">
         <h2 className="font-hero text-[clamp(1.6rem,4vw,2.6rem)] leading-tight font-extrabold">
-          Let&apos;s build something great together.
+          Ready to hire.
         </h2>
         <a
           href={profile.hireMailto}

@@ -1,13 +1,14 @@
 export const profile = {
   legalName: "Antriksh Upadhyay",
   firstName: "Antriksh",
-  title: "Customer Support Executive → Cloud Engineer",
+  title: "Customer Support → Cloud Engineer",
   years: "3+ years",
   nicknames: ["Antriksh", "Aryan", "Khudaa", "Vikas"] as const,
-  tagline: "Three years on the floor. Next stop: AWS.",
-  hiringLine: "Open to Cloud Support, Cloud Engineer, and AWS operations roles.",
+  tagline: "3 years on the floor. Next: AWS.",
+  intro: "Air India Priority, motor insurance, 80–100 calls a day. Training toward Cloud Support.",
+  hiringLine: "Open to Cloud Support and AWS operations.",
   summary:
-    "Dedicated and results-driven Customer Support Executive with 3 years and 1 month of experience resolving inquiries fast, building client trust, and beating service targets. Known as Antriksh, Aryan, Khudaa, and Vikas — one standard, four names. Now training as a Cloud Engineer and looking for roles that put that support instinct on AWS.",
+    "Customer Support Executive, 3 years 1 month. Fast resolutions, tight AHT. Training as a Cloud Engineer.",
   email: "antrikshupadhyay007@gmail.com",
   phone: "7536812693",
   phoneDisplay: "+91 75368 12693",
@@ -26,7 +27,7 @@ export const profile = {
   skillGroups: [
     {
       title: "Support floor",
-      note: "What he already ships every day",
+      note: "Ships every day",
       items: [
         "High-volume voice",
         "Email & chat",
@@ -38,50 +39,37 @@ export const profile = {
     },
     {
       title: "Quality & Playwright",
-      note: "Automation track in motion",
+      note: "Automation in training",
       items: ["Playwright", "Selenium", "Java", "TestNG", "RestAssured", "Git / CI/CD"],
     },
     {
       title: "Cloud track",
-      note: "Heading toward Cloud Support / Engineer",
+      note: "Toward Cloud Support",
       items: ["AWS core", "EC2 / Lambda", "VPC / Route 53", "S3", "RDS / DynamoDB", "Terraform"],
     },
   ],
-  skillBars: [
-    { name: "Customer Support", level: 95 },
-    { name: "CRM / BMS", level: 90 },
-    { name: "Amadeus GDS", level: 86 },
-    { name: "Playwright", level: 64 },
-    { name: "Java / Selenium", level: 58 },
-    { name: "AWS / Terraform", level: 55 },
-  ],
+  playwright: {
+    browsers: ["Chromium", "Firefox", "WebKit"],
+    practices: ["Locators", "Fixtures", "Page Object Model", "Traces", "Screenshots / video"],
+    related: ["Selenium", "Java", "TestNG", "RestAssured", "Git / CI/CD"],
+  },
   services: [
     {
       title: "Customer Support",
-      text: "High-volume voice, email, and chat with a 3-minute handle time and first-contact focus.",
+      text: "Voice, email, chat. 3-minute AHT. First-contact first.",
     },
     {
       title: "Premium Travel Ops",
-      text: "Air India Priority Connect, Amadeus GDS, itineraries, fare rules, and airport coordination.",
+      text: "Air India Priority Connect — itineraries, fare rules, airport handoff.",
     },
     {
       title: "Quality Automation",
-      text: "Playwright, Selenium, Java, TestNG, and RestAssured for reliable end-to-end coverage.",
+      text: "End-to-end coverage for the support-to-cloud move.",
     },
     {
       title: "Cloud Support Path",
-      text: "AWS fundamentals, Terraform, and a Student Portal capstone aimed at Cloud Engineer roles.",
+      text: "AWS ops path with a Student Portal capstone.",
     },
-  ],
-  competencies: [
-    "Multi-channel support (voice, email, chat, social)",
-    "CRM proficiency (BMS tool)",
-    "High-volume call handling",
-    "Problem resolution and escalation",
-    "Cross-functional collaboration",
-    "GDS software (Amadeus)",
-    "Playwright end-to-end testing",
-    "QA automation (Java / Selenium)",
   ],
   experience: [
     {
@@ -89,10 +77,9 @@ export const profile = {
       role: "Senior Service Expert",
       dates: "Jan 2026 – Mar 2026",
       bullets: [
-        "Managed 30–40 daily customer interactions for Air India Priority Connect with a 10-minute AHT.",
-        "Used Amadeus GDS to build itineraries, process complex amendments, and explain fare rules.",
-        "Resolved ticketing, flight changes, and travel conditions as the central contact for priority passengers.",
-        "Coordinated with airport ground support so premium travelers moved through the terminal without friction.",
+        "30–40 daily contacts for Air India Priority Connect. 10-minute AHT.",
+        "Amadeus GDS: itineraries, amendments, fare rules.",
+        "Ticketing and airport coordination for priority passengers.",
       ],
     },
     {
@@ -100,10 +87,9 @@ export const profile = {
       role: "Customer Support Executive",
       dates: "Aug 2024 – Aug 2025",
       bullets: [
-        "Handled 80–100 customer calls per day plus email queries, specializing in motor insurance.",
-        "Delivered customer-focused resolutions with an average handling time of 3 minutes.",
-        "Updated the insurance portal in real time for policy changes and detail corrections.",
-        "Logged, tracked, and closed queries in the BMS CRM while holding data-privacy standards.",
+        "80–100 motor-insurance calls a day, plus email. 3-minute AHT.",
+        "Live portal updates for policy changes.",
+        "BMS CRM logging with data-privacy standards.",
       ],
     },
     {
@@ -111,11 +97,9 @@ export const profile = {
       role: "Customer Service Representative",
       dates: "Sep 2022 – Jul 2024",
       bullets: [
-        "Engaged customers daily on product inquiries with a focus on satisfaction and first-contact resolution.",
-        "Troubleshot issues promptly to keep escalations low.",
-        "Translated complex information into clear language customers could act on.",
-        "Followed service protocols and used the YURT tool to track customer information and improve process.",
-        "Shared insights with cross-functional teams to tighten the overall service loop.",
+        "Daily product inquiries. First-contact resolution.",
+        "YURT tracking. Low escalations.",
+        "Fed process notes back to the floor.",
       ],
     },
   ],
@@ -142,11 +126,17 @@ export const profile = {
     date: "30 Oct 2013",
   },
   learning: {
-    headline: "Becoming a Cloud Engineer",
-    now: "Training toward Cloud Support and Cloud Engineer roles — AWS fundamentals, Playwright automation, and a Terraform capstone.",
+    headline: "Cloud Engineer track",
+    now: "Training for Cloud Support — AWS fundamentals and a Terraform capstone.",
     nextCerts: ["AWS Cloud Practitioner", "AWS Solutions Architect Associate"],
-    capstone: "Student Portal on AWS with Terraform, GitHub, and an architecture diagram.",
+    capstone: "Student Portal on AWS. Terraform + GitHub. Study build, not production.",
   },
+  capstoneProof: [
+    { title: "GitHub", text: "Repo + IaC" },
+    { title: "Terraform", text: "AWS resources" },
+    { title: "Portal", text: "App on AWS" },
+    { title: "Diagram", text: "4-box plan" },
+  ],
 } as const;
 
 export const navLinks = [
