@@ -18,19 +18,12 @@ type ThemeContextValue = {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function readTheme(): Theme {
-  try {
-    const saved = localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") return saved;
-  } catch {
-    /* ignore */
-  }
-  return "dark";
+  return "light";
 }
 
 function applyTheme(theme: Theme) {
   document.documentElement.classList.toggle("dark", theme === "dark");
-  document.documentElement.dataset.theme = theme;
-  localStorage.setItem("theme", theme);
+  document.documentElement.dataset.theme = "cosmic";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

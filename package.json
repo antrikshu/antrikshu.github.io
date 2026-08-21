@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:skills": "playwright test"
   },
   "dependencies": {
     "animejs": "^3.2.2",
@@ -16,6 +17,7 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.62.1",
     "@tailwindcss/vite": "^4.1.11",
     "@types/animejs": "^3.1.13",
     "@types/node": "^24.2.0",

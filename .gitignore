@@ -9,3 +9,10 @@ dist
 *.local
 .vite
 .cursor
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Study copies sitting in the repo root (resume stays in public/)
+/*.pdf
+/*.docx

@@ -5,8 +5,24 @@ export const profile = {
   years: "3+ years",
   nicknames: ["Antriksh", "Aryan", "Khudaa", "Vikas"] as const,
   tagline: "3 years on the floor. Next: AWS.",
+  heroLine: "Support work that",
+  heroAccent: "moves to cloud.",
+  verticalTags: ["Support", "Cloud", "Hire"] as const,
   intro: "Air India Priority, motor insurance, 80–100 calls a day. Training toward Cloud Support.",
   hiringLine: "Open to Cloud Support and AWS operations.",
+  process: [
+    { title: "Floor", text: "Voice, email, chat" },
+    { title: "Quality", text: "Playwright in training" },
+    { title: "Cloud", text: "AWS + Terraform" },
+    { title: "Hire", text: "Cloud Support roles" },
+  ] as const,
+  skillBars: [
+    { name: "High-volume voice", level: 90 },
+    { name: "Amadeus GDS", level: 78 },
+    { name: "Playwright", level: 52 },
+    { name: "AWS core", level: 46 },
+    { name: "Terraform", level: 40 },
+  ] as const,
   summary:
     "Customer Support Executive, 3 years 1 month. Fast resolutions, tight AHT. Training as a Cloud Engineer.",
   email: "antrikshupadhyay007@gmail.com",
@@ -75,6 +91,7 @@ export const profile = {
     {
       company: "Praxis Service Pvt Ltd",
       role: "Senior Service Expert",
+      tag: "Travel Ops",
       dates: "Jan 2026 – Mar 2026",
       bullets: [
         "30–40 daily contacts for Air India Priority Connect. 10-minute AHT.",
@@ -85,6 +102,7 @@ export const profile = {
     {
       company: "Policybazaar Pvt Ltd",
       role: "Customer Support Executive",
+      tag: "Insurance",
       dates: "Aug 2024 – Aug 2025",
       bullets: [
         "80–100 motor-insurance calls a day, plus email. 3-minute AHT.",
@@ -95,6 +113,7 @@ export const profile = {
     {
       company: "Concentrix Daksh Pvt Ltd",
       role: "Customer Service Representative",
+      tag: "Support floor",
       dates: "Sep 2022 – Jul 2024",
       bullets: [
         "Daily product inquiries. First-contact resolution.",

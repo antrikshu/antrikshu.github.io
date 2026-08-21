@@ -1,30 +1,29 @@
 import { profile } from "@/data/profile";
-import { SpotlightCard } from "@/components/cursor/SpotlightCard";
 import { Section } from "@/components/layout/Section";
 
 export function Education() {
   return (
-    <Section id="education">
-      <p className="section-kicker">Education</p>
-      <h2 className="mt-4 font-hero text-[clamp(2rem,6vw,3.8rem)] leading-[1.05] font-extrabold tracking-tight">
-        School.
+    <Section id="education" tone="void">
+      <h2 className="font-hero text-center text-3xl font-bold tracking-[0.18em] uppercase text-accent sm:text-4xl">
+        School
       </h2>
-      <div className="mt-10 grid gap-4 md:grid-cols-3">
+      <div className="mt-14 grid gap-10 md:grid-cols-3">
         {profile.education.map((item) => (
-          <SpotlightCard key={item.school} className="p-6">
-            <p className="text-xs font-semibold tracking-[0.16em] uppercase text-accent">{item.dates}</p>
-            <h3 className="mt-3 font-hero text-lg font-extrabold">{item.credential}</h3>
-            <p className="mt-2 text-sm text-ink/55">{item.school}</p>
-          </SpotlightCard>
+          <article key={item.school} className="text-center md:text-left">
+            <p className="font-hero text-5xl leading-none text-accent">&ldquo;</p>
+            <p className="text-[0.68rem] font-semibold tracking-[0.18em] uppercase text-accent">{item.dates}</p>
+            <h3 className="mt-3 font-hero text-xl font-bold uppercase">{item.credential}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-cream/60">{item.school}</p>
+          </article>
         ))}
       </div>
-      <SpotlightCard className="mt-4 p-6">
-        <p className="text-xs font-semibold tracking-[0.16em] uppercase text-accent">Certification</p>
-        <h3 className="mt-3 font-hero text-2xl font-extrabold">{profile.certification.name}</h3>
-        <p className="mt-2 text-sm text-ink/55">
+      <article className="mt-12 border-t border-cream/10 pt-8 text-center">
+        <p className="text-[0.68rem] font-semibold tracking-[0.18em] uppercase text-accent">Certification</p>
+        <h3 className="mt-3 font-hero text-2xl font-bold uppercase">{profile.certification.name}</h3>
+        <p className="mt-2 text-sm text-cream/55">
           {profile.certification.detail} · {profile.certification.date}
         </p>
-      </SpotlightCard>
+      </article>
     </Section>
   );
 }

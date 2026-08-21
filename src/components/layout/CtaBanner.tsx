@@ -1,18 +1,16 @@
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/profile";
+import { Planet } from "@/components/decor/Cosmic";
 
 export function CtaBanner() {
   return (
-    <section className="relative z-10 px-4 pb-4 sm:px-6 md:px-8">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-2xl bg-accent px-6 py-10 text-white sm:flex-row sm:items-center sm:px-10">
-        <h2 className="font-hero text-[clamp(1.6rem,4vw,2.6rem)] leading-tight font-extrabold">
-          Ready to hire.
+    <section className="grain relative z-10 overflow-hidden bg-accent px-4 py-16 text-cream sm:px-6 md:px-8 md:py-20">
+      <Planet className="top-[-40%] left-[-8%] size-[22rem] opacity-50" />
+      <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
+        <h2 className="font-hero text-[clamp(2rem,5vw,3.6rem)] leading-[1.05] font-bold tracking-tight uppercase">
+          Have a role in mind?
         </h2>
-        <a
-          href={profile.hireMailto}
-          data-cursor="email"
-          className="inline-flex shrink-0 items-center gap-2 rounded-md bg-paper px-6 py-3 text-xs font-bold tracking-[0.16em] uppercase text-ink"
-        >
+        <a href={profile.hireMailto} data-cursor="email" className="pill bg-void text-cream">
           Get in touch
           <ArrowUpRight size={16} />
         </a>

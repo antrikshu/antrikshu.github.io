@@ -60,23 +60,23 @@ const contacts: ContactItem[] = [
 
 export function Contact() {
   return (
-    <Section id="contact">
-      <p className="section-kicker">Contact</p>
-      <h2 className="mt-4 font-hero text-[clamp(2rem,6vw,3.8rem)] leading-[1.05] font-extrabold tracking-tight">
-        Hire me.
+    <Section id="contact" tone="cream">
+      <h2 className="section-rule font-hero text-center text-3xl font-bold tracking-[0.18em] uppercase">
+        Contact
       </h2>
-      <div className="mt-10 grid gap-4 md:grid-cols-2">
+      <p className="mx-auto mt-4 max-w-xl text-center text-ink/60">Hire me.</p>
+      <div className="mt-12 grid gap-4 md:grid-cols-2">
         {contacts.map((item) => (
-          <Magnetic key={item.href} strength={0.1}>
+          <Magnetic key={item.href} strength={0.08}>
             <a
               href={item.href}
               download={item.download}
               target={item.href.startsWith("http") ? "_blank" : undefined}
               rel={item.href.startsWith("http") ? "noreferrer" : undefined}
               data-cursor={item.cursor}
-              className="flex min-w-0 items-center gap-4 rounded-xl border border-ink/10 bg-char px-4 py-5 sm:px-5"
+              className="flex min-w-0 items-center gap-4 rounded-full border border-ink/10 bg-card px-5 py-4"
             >
-              <item.icon className="shrink-0 text-accent" size={22} strokeWidth={2.2} />
+              <item.icon className="shrink-0 text-accent" size={20} strokeWidth={1.8} />
               <span className="min-w-0">
                 <span className="block text-[0.62rem] font-semibold tracking-[0.16em] uppercase text-accent">
                   {item.kicker}

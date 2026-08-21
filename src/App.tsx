@@ -11,7 +11,6 @@ import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { Path } from "@/components/sections/Path";
 import { Skills } from "@/components/sections/Skills";
-import { Stats } from "@/components/sections/Stats";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 export default function App() {
@@ -23,11 +22,10 @@ export default function App() {
       <Nav />
       <main className="relative">
         <Hero />
-        <Stats />
         <About />
         <Path />
-        <Experience />
         <Skills />
+        <Experience />
         <Education />
         <Contact />
         <CtaBanner />
