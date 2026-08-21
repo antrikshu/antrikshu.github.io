@@ -24,8 +24,13 @@ test.describe("Antriksh hire site — quality skills", () => {
     await expect(page.getByRole("link", { name: /Hire me/i }).first()).toBeVisible();
   });
 
-  test("portrait photo is not on the page", async ({ page }) => {
+  test("new portraits are on the page and the site watermark is 5%", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator('img[src*="bg-portrait"]')).toHaveCount(0);
+    await expect(page.locator("[data-site-bg]")).toHaveCSS("opacity", "0.05");
+    await expect(page.locator('img[src="/bg-sun.jpg"]').first()).toBeVisible();
+    await expect(page.locator("#about img[src=\"/bg-front.jpg\"]")).toBeVisible();
+    await page.locator("#skills").scrollIntoViewIfNeeded();
+    await expect(page.locator("#skills img[src=\"/bg-city.jpg\"]")).toBeVisible();
   });
 });

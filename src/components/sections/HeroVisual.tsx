@@ -1,6 +1,6 @@
 import { getHeroHammer } from "@/lib/hero-hammer";
 import { prefersReducedMotion } from "@/lib/motion";
-import { Orbits, Skyline, SunFill } from "@/components/decor/Cosmic";
+import { Orbits, Skyline } from "@/components/decor/Cosmic";
 
 export function HeroVisual() {
   const media = getHeroHammer();
@@ -24,13 +24,13 @@ export function HeroVisual() {
               loop={!reduceMotion}
               playsInline
               preload="metadata"
-              className="h-full w-full object-cover"
+              className="photo-fill"
             />
           ) : (
-            <img data-hero-hammer src={media.src} alt="" className="h-full w-full object-cover" />
+            <img data-hero-hammer src={media.src} alt="" className="photo-fill" />
           )
         ) : (
-          <SunFill />
+          <img src="/bg-sun.jpg" alt="" className="photo-fill" />
         )}
         <Skyline />
       </div>

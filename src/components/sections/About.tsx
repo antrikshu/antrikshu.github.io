@@ -10,7 +10,7 @@ export function About() {
       <Planet className="top-[-20%] right-[-12%] size-[28rem] opacity-80" />
       <div className="relative grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr_0.7fr]">
         <div className="relative mx-auto size-56 overflow-hidden rounded-full border-[6px] border-accent sm:size-64">
-          <Planet className="inset-0 size-full opacity-100" />
+          <img src="/bg-front.jpg" alt="" className="photo-fill object-[50%_18%]" />
         </div>
         <div>
           <p className="section-kicker">About me</p>
