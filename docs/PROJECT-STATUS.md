@@ -7,7 +7,8 @@
 - Antriksh copy mapped in: hero pitch, about + stats, 4 services, skill bars + Playwright columns, 3 jobs as featured work, school, hire contact, orange CTA, footer
 - Playwright `npm run test:skills` green (3) and in the repo
 - Hero drop-in slot: `src/assets/hero/hero-hammer.{webm,gif,mp4}` inside the sun circle
-- Portrait photo removed site-wide; sun/planet graphics only
+- New ChatGPT portraits in use: orange sun (`bg-sun.jpg`) in the hero, B&W front (`bg-front.jpg`) in About, city-sunglasses (`bg-city.jpg`) in Skills
+- Whole-page watermark at **5% opacity** (fixed background) — not the old `bg-portrait.png`
 - Root AWS/Java study PDFs and `.docx` gitignored (resume in `public/` stays)
 
 ## In progress
