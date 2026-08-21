@@ -18,8 +18,9 @@ export function Experience() {
         {profile.experience.map((job) => (
           <article key={job.company} className="group">
             <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-void">
-              <img src="/bg-portrait.png" alt="" className="h-full w-full object-cover opacity-25 grayscale transition-transform duration-300 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-void via-void/40 to-transparent" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,#c45a27_0%,transparent_42%),linear-gradient(160deg,#1c1815_0%,#14110f_100%)] transition-transform duration-300 group-hover:scale-105" />
+              <div className="absolute -right-8 -bottom-10 size-40 rounded-full border border-accent/40" />
+              <div className="absolute top-8 right-10 size-16 rounded-full bg-accent/80" />
               <p className="absolute top-4 left-4 text-[0.62rem] font-bold tracking-[0.18em] uppercase text-accent">{job.tag}</p>
               <p className="absolute right-4 bottom-4 text-[0.62rem] tracking-[0.14em] uppercase text-cream/70">{job.dates}</p>
             </div>

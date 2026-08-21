@@ -9,8 +9,8 @@ export function About() {
     <Section id="about" tone="void">
       <Planet className="top-[-20%] right-[-12%] size-[28rem] opacity-80" />
       <div className="relative grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr_0.7fr]">
-        <div className="mx-auto size-56 overflow-hidden rounded-full border-[6px] border-accent sm:size-64">
-          <img src="/bg-portrait.png" alt="" className="h-full w-full object-cover object-[32%_8%] grayscale-[0.2]" />
+        <div className="relative mx-auto size-56 overflow-hidden rounded-full border-[6px] border-accent sm:size-64">
+          <Planet className="inset-0 size-full opacity-100" />
         </div>
         <div>
           <p className="section-kicker">About me</p>

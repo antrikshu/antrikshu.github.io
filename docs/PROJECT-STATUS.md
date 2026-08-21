@@ -7,6 +7,7 @@
 - Antriksh copy mapped in: hero pitch, about + stats, 4 services, skill bars + Playwright columns, 3 jobs as featured work, school, hire contact, orange CTA, footer
 - Playwright `npm run test:skills` green (3) and in the repo
 - Hero drop-in slot: `src/assets/hero/hero-hammer.{webm,gif,mp4}` inside the sun circle
+- Portrait photo removed site-wide; sun/planet graphics only
 - Root AWS/Java study PDFs and `.docx` gitignored (resume in `public/` stays)
 
 ## In progress

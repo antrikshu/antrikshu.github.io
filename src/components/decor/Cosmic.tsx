@@ -7,6 +7,21 @@ export function Planet({ className = "" }: { className?: string }) {
   );
 }
 
+export function SunFill() {
+  return (
+    <div
+      className="absolute inset-0 bg-[radial-gradient(circle_at_38%_30%,#f2ebdc_0%,#e8a060_22%,#c45a27_52%,#3a2418_100%)]"
+      aria-hidden
+    />
+  );
+}
+
+export function PortalFill() {
+  return (
+    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_28%,#c45a27_29%,#c45a27_32%,transparent_33%,transparent_48%,#c45a27_49%,#3a2418_100%)]" aria-hidden />
+  );
+}
+
 export function Orbits({ className = "" }: { className?: string }) {
   return (
     <div className={`pointer-events-none absolute inset-0 ${className}`} aria-hidden>

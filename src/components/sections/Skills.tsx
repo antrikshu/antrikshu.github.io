@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { profile } from "@/data/profile";
 import { Section } from "@/components/layout/Section";
-import { Planet } from "@/components/decor/Cosmic";
+import { Planet, PortalFill } from "@/components/decor/Cosmic";
 
 const playwrightRows = [
   { label: "Browsers", items: profile.playwright.browsers },
@@ -50,8 +50,8 @@ export function Skills() {
           </div>
         </div>
 
-        <div className="relative mx-auto size-56 overflow-hidden rounded-full border border-accent/40 sm:size-64">
-          <img src="/bg-portrait.png" alt="" className="h-full w-full object-cover object-[32%_18%] opacity-70 grayscale" />
+        <div className="relative mx-auto size-56 overflow-hidden rounded-full border border-accent/40 bg-void sm:size-64">
+          <PortalFill />
           <div className="absolute inset-6 rounded-full border border-accent/50" />
           <div className="absolute inset-12 rounded-full border border-cream/20" />
         </div>
