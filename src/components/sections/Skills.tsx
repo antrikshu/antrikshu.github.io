@@ -3,10 +3,10 @@ import { profile } from "@/data/profile";
 import { Section } from "@/components/layout/Section";
 import { Planet } from "@/components/decor/Cosmic";
 
-const playwrightRows = [
-  { label: "Browsers", items: profile.playwright.browsers },
-  { label: "Practices", items: profile.playwright.practices },
-  { label: "Related", items: profile.playwright.related },
+const iamRows = [
+  { label: "Identities", items: profile.iam.identities },
+  { label: "Policies", items: profile.iam.policies },
+  { label: "Access", items: profile.iam.access },
 ] as const;
 
 export function Skills() {
@@ -33,7 +33,7 @@ export function Skills() {
 
         <div>
           <h2 className="font-hero text-[clamp(2rem,5vw,3.2rem)] font-bold uppercase leading-[1.05]">
-            Floor. Quality.
+            Floor. Identity.
             <br />
             Cloud.
           </h2>
@@ -59,14 +59,14 @@ export function Skills() {
 
       <div className="relative mt-16 grid gap-8 lg:grid-cols-3">
         {profile.skillGroups.map((group) => {
-          const isPlaywright = group.title.includes("Playwright");
+          const isIam = group.title.includes("Identity");
           return (
             <article key={group.title}>
               <p className="text-[0.62rem] tracking-[0.22em] uppercase text-cream/40">{group.note}</p>
               <h3 className="mt-2 font-hero text-2xl font-bold uppercase">{group.title}</h3>
-              {isPlaywright ? (
+              {isIam ? (
                 <dl className="mt-6 flex flex-col gap-4">
-                  {playwrightRows.map((row) => (
+                  {iamRows.map((row) => (
                     <div key={row.label}>
                       <dt className="text-[0.62rem] font-bold tracking-[0.16em] uppercase text-accent">{row.label}</dt>
                       <dd className="mt-2 flex flex-wrap gap-1.5">

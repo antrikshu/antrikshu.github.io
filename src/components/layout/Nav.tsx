@@ -14,7 +14,7 @@ export function Nav() {
           </span>
           <span className="hidden leading-tight sm:block">
             <span className="block font-hero text-lg font-bold tracking-[0.08em] uppercase">Antriksh</span>
-            <span className="block text-[0.58rem] tracking-[0.22em] uppercase text-ink/50">Cloud Support</span>
+            <span className="block text-[0.58rem] tracking-[0.22em] uppercase text-ink/50">IAM</span>
           </span>
         </a>
         <nav className="hidden items-center gap-5 xl:flex">

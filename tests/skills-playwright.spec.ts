@@ -1,16 +1,23 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("Antriksh hire site — quality skills", () => {
-  test("Playwright is a three-column skill, not a test badge in the hero", async ({ page }) => {
+test.describe("Antriksh hire site — identity skills", () => {
+  test("IAM is a three-column skill, not a badge in the hero", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#top")).not.toContainText("Quality & Playwright");
-    await expect(page.locator("#top")).not.toContainText("Browsers");
+    await expect(page.locator("#top")).not.toContainText("Identity & access");
+    await expect(page.locator("#top")).not.toContainText("Policies");
     await page.locator("#skills").scrollIntoViewIfNeeded();
-    await expect(page.locator("#skills")).toContainText("Quality & Playwright");
-    await expect(page.locator("#skills")).toContainText("Browsers");
-    await expect(page.locator("#skills")).toContainText("Practices");
-    await expect(page.locator("#skills")).toContainText("Related");
-    await expect(page.locator("#skills")).toContainText("Selenium");
+    await expect(page.locator("#skills")).toContainText("Identity & access");
+    await expect(page.locator("#skills")).toContainText("Identities");
+    await expect(page.locator("#skills")).toContainText("Policies");
+    await expect(page.locator("#skills")).toContainText("Access");
+    await expect(page.locator("#skills")).toContainText("STS AssumeRole");
+  });
+
+  test("the dropped QA track is gone from the whole page", async ({ page }) => {
+    await page.goto("/");
+    for (const term of ["Playwright", "Selenium", "TestNG", "RestAssured", "Page Object"]) {
+      await expect(page.locator("body")).not.toContainText(term);
+    }
   });
 
   test("hero stays type-led until a Ludo hammer export is dropped in", async ({ page }) => {

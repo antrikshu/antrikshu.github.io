@@ -16,7 +16,7 @@ export function About() {
           <p className="section-kicker">About me</p>
           <h2 className="mt-4 font-hero text-[clamp(2rem,5vw,3.4rem)] leading-[1.05] font-bold uppercase">
             I&apos;m {profile.legalName}, a{" "}
-            <span className="text-accent">support specialist</span> training for Cloud.
+            <span className="text-accent">support specialist</span> moving into identity.
           </h2>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-cream/70">{profile.summary}</p>
           <div className="mt-6 flex flex-wrap gap-2">
